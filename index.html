@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta id=vpMeta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){var M=440;function fit(){var m=document.getElementById('vpMeta');if(!m)return;var w=Math.min(screen.width,screen.height);if(Math.abs(window.orientation||0)===90||(screen.orientation&&/landscape/.test(screen.orientation.type)))w=Math.max(screen.width,screen.height);if(w<M){m.setAttribute('content','width='+M+',initial-scale='+(w/M).toFixed(3)+',viewport-fit=cover');}else{m.setAttribute('content','width=device-width,initial-scale=1,viewport-fit=cover');}}fit();window.addEventListener('orientationchange',function(){setTimeout(fit,150)});})();</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta id=vpMeta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover"><script>(function(){var M=440;function fit(){var m=document.getElementById('vpMeta');if(!m)return;var w=Math.min(screen.width,screen.height);if(Math.abs(window.orientation||0)===90||(screen.orientation&&/landscape/.test(screen.orientation.type)))w=Math.max(screen.width,screen.height);if(w<M){var k=(w/M).toFixed(3);m.setAttribute('content','width='+M+',initial-scale='+k+',maximum-scale='+k+',minimum-scale='+k+',user-scalable=no,viewport-fit=cover');}else{m.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover');}}fit();document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});window.addEventListener('orientationchange',function(){setTimeout(fit,150)});})();</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Электр зертханасы</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -777,7 +777,7 @@ tr.rec-flash td{background:#fff4c2!important;transition:background .3s}
 
 /* ===== 2.7: сынып тізімі, журнал, кіру экраны, профиль ===== */
 /* Жоғарғы панель: аты-жөні толық көрінеді, ұпай батырмасынан алыс */
-.who-name{white-space:normal;overflow:visible;text-overflow:clip;max-width:300px;overflow-wrap:anywhere;line-height:1.2}
+.who-name{white-space:normal;overflow:visible;text-overflow:clip;max-width:300px;overflow-wrap:break-word;word-break:normal;line-height:1.2}
 .who-sub{margin-top:2px}
 .who-btn{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;text-align:left;background:none;border:1px solid transparent;color:#fff;border-radius:10px;padding:3px 8px;cursor:pointer;min-width:0}
 .who-btn .who-name{grid-column:1}.who-btn .who-sub{grid-column:1}
@@ -841,9 +841,56 @@ tr.rec-flash td{background:#fff4c2!important;transition:background .3s}
 .jr-act{display:flex;gap:6px;flex-wrap:nowrap}
 .jr-note{margin-top:8px}
 .f2m{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.f2m input{width:100%;box-sizing:border-box}
 .modal input[type=text]{width:100%}
 .jr-k{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .jr-k .kpi{padding:10px 12px}.jr-k .kpi b{font-size:22px}.jr-k .kpi span{font-size:13px}
+
+/* Мұғалім профилі — қарапайым, «баптаулар» стилінде */
+#sec-cab-profile{max-width:720px}
+.pf-head{display:flex;align-items:center;gap:16px;padding:22px 0 18px;border-bottom:1px solid #dbe4ef;margin-bottom:4px}
+.pf-av{flex:none;width:64px;height:64px;border-radius:50%;background:#e8eef6;color:#1d3d63;font:700 22px/1 var(--font);display:inline-flex;align-items:center;justify-content:center;letter-spacing:.02em}
+.pf-hi{flex:1;min-width:0}
+.pf-name{margin:0;font-family:var(--font);font-size:clamp(21px,4.6vw,26px);font-weight:700;letter-spacing:-.01em;color:#14273f;line-height:1.2;overflow-wrap:break-word}
+.pf-line{display:block;margin-top:3px;font-size:15px;color:#6b7c93}
+.pf-link{background:none;border:0;padding:6px 2px;color:#0b6e8e;font:600 15px var(--font);cursor:pointer;white-space:nowrap}
+.pf-link:hover{text-decoration:underline}
+.pf-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 18px}
+.pf-s{padding:14px 6px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-right:1px solid #e3e9f1;padding-left:14px}
+.pf-s:first-child{padding-left:0}.pf-s:last-child{border-right:0}
+.pf-s b{font:700 24px/1.1 var(--font);color:#14273f;font-variant-numeric:tabular-nums}
+.pf-s span{font-size:13px;color:#6b7c93}
+.pf-note{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff8ef;border:1px solid #f1d7b5;border-radius:12px;padding:12px 14px;margin:0 0 22px;cursor:pointer;font:inherit;color:inherit}
+.pf-note:hover{background:#fff2e2}
+.pf-note-n{font:700 22px/1 var(--font);color:#b0590a;min-width:28px}
+.pf-note-t{flex:1;display:flex;flex-direction:column}.pf-note-t b{font-size:15px;color:#5b3a12}.pf-note-t span{font-size:13px;color:#8a6a45}
+.pf-arrow{color:#9aabc0;font-size:18px;flex:none}
+.pf-sec{margin:0 0 26px}
+.pf-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.pf-sec-h h2{margin:0;font-family:var(--font);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7c93}
+.pf-list{background:#fff;border:1px solid #dbe4ef;border-radius:14px;overflow:hidden}
+.pf-row,.pf-kv{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #edf1f6;padding:13px 16px;font:inherit;color:inherit}
+.pf-list>:last-child{border-bottom:0}
+.pf-row{cursor:pointer}.pf-row:hover{background:#f7fafd}
+.pf-cn{flex:none;min-width:48px;font:700 19px/1 var(--font);color:#14273f}
+.pf-ri{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pf-rt{font-size:15px;font-weight:600;color:#14273f}.pf-rt em{font-style:normal;color:#14834a;font-weight:600}
+.pf-bar{display:block;height:5px;border-radius:3px;background:#e8eef6;overflow:hidden;max-width:260px}
+.pf-bar i{display:block;height:100%;background:#2f7fb8;border-radius:3px}
+.pf-rs{font-size:13px;color:#6b7c93}
+.pf-kv>span{flex:none;width:110px;font-size:14.5px;color:#6b7c93}
+.pf-kv>b{flex:1;min-width:0;font-weight:600;font-size:15px;color:#14273f;overflow-wrap:anywhere}
+.pf-out{cursor:pointer}.pf-kv.pf-out>span{width:auto;white-space:nowrap;color:#c0392b;font-weight:600}.pf-out:hover{background:#fdf3f2}
+.pf-pw{display:flex;flex-direction:column;padding:4px 16px 16px;border-bottom:1px solid #edf1f6;background:#fbfcfe}
+.pf-pw[hidden]{display:none}
+.pf-pw input{width:100%;max-width:360px;min-height:44px;border:1.5px solid #c3d0df;border-radius:10px;padding:8px 12px;font-size:16px}
+.pf-empty{color:#6b7c93;margin:4px 0}
+@media (max-width:520px){
+  .pf-stats{grid-template-columns:repeat(2,1fr);row-gap:4px}
+  .pf-s{padding-left:14px}.pf-s:nth-child(2n+1){padding-left:0}.pf-s:nth-child(2n){border-right:0}
+  .pf-s:nth-child(-n+2){border-bottom:1px solid #e3e9f1}
+  .pf-kv>span{width:92px}
+}
 /* Журнал: күнделік сияқты кесте — әр оқушы бір жолда */
 .jr-wrap{overflow-x:auto;border:1px solid #c9d6e6;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
 .jr-tbl{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:14.5px}
@@ -870,13 +917,31 @@ tr.rec-flash td{background:#fff4c2!important;transition:background .3s}
 .jr-tbl th.jr-acts,.jr-tbl td.jr-acts{position:sticky;right:0;z-index:1;box-shadow:-2px 0 0 #c9d6e6}
 .jr-tbl thead th.jr-acts{z-index:3}
 .jr-bi{display:none}
+.jr-meta{display:none}
+.jr-nm{display:block}
 @media (max-width:640px){
-  .jr-tbl{font-size:14px;min-width:640px}
-  .jr-tbl th,.jr-tbl td{padding:6px 8px}
-  .jr-tbl .jr-name{min-width:140px;max-width:170px}
+  .jr-wrap{overflow-x:visible}
+  .jr-tbl{font-size:14.5px;min-width:0;width:100%;table-layout:auto}
+  .jr-tbl th,.jr-tbl td{padding:8px 6px}
+  .jr-tbl th:not(.jr-n):not(.jr-name):not(.jr-acts),.jr-tbl td:not(.jr-n):not(.jr-name):not(.jr-acts){display:none}
+  .jr-tbl .jr-n{width:30px;min-width:30px;max-width:30px}
+  .jr-tbl th.jr-n,.jr-tbl td.jr-n,.jr-tbl th.jr-name,.jr-tbl td.jr-name,.jr-tbl th.jr-acts,.jr-tbl td.jr-acts{position:static;box-shadow:none}
+  .jr-tbl .jr-name{min-width:0;max-width:none;width:100%;white-space:normal}
+  .jr-tbl td{padding-top:10px;padding-bottom:10px}
+  .jr-nm{font-size:16px;font-weight:700;line-height:1.25}
+  .jr-meta{display:flex!important;flex-direction:column;gap:4px;margin-top:6px}
+  .jr-ml{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;line-height:1.35}
+  .jr-meta .jr-st{font-size:13.5px;white-space:nowrap}
+  .jr-time{font-size:13px;color:#6b7c93;white-space:nowrap}
+  .jr-kv{font-size:13px;color:#6b7c93;white-space:nowrap;font-weight:500}
+  .jr-kv b{color:#16324f;font-weight:700;margin-left:2px}
+  .jr-tbl td.jr-acts{vertical-align:middle}
+  .jr-act{flex-wrap:nowrap}
+  .jr-tbl th.jr-acts{font-size:0}
+  .jr-tbl th.jr-acts::after{content:"";}
   .jr-bt{display:none}.jr-bi{display:block}
-  .jr-act .jr-b{width:36px;padding:0}
-  .jr-act{gap:5px}
+  .jr-act .jr-b{width:34px;min-height:34px;padding:0}
+  .jr-act{gap:4px}
 }
 .jr-b{min-height:34px;padding:0 12px;border:1.5px solid #b9cbe0;background:#fff;color:#1f4f7a;border-radius:9px;font:600 13.5px/1 var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .jr-b.ic{width:36px;padding:0}
@@ -890,6 +955,56 @@ tr.rec-flash td{background:#fff4c2!important;transition:background .3s}
 .jm-i.warn b{color:#b0590a}.jm-i.red b{color:#c0392b}.jm-i.ok b{color:#14834a}
 .jm-i.red{border-top:1px solid #edf1f6;border-radius:0 0 10px 10px}
 @media (max-width:480px){.f2m{grid-template-columns:1fr}.cls-pick{grid-template-columns:1fr}}
+/* Телефон: аты-жөні батырмалармен бір деңгейде, екі жолдан аспайды */
+@media (max-width:560px){
+  .topbar{align-items:center}
+  .who{align-self:center;display:flex;flex-direction:column;justify-content:center;min-height:42px}
+  .who-btn{padding:2px 6px;min-height:42px;align-content:center}
+  .who-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15.5px;line-height:1.2;max-width:100%}
+  .who-btn{grid-template-columns:minmax(0,1fr) auto;column-gap:6px;width:100%}
+  .who{flex:1 1 0;min-width:0}
+  .who-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1.25;margin-top:1px;max-width:100%}
+  .who-btn .who-pen{align-self:center}
+}
+@media (max-width:420px){
+  .topbar .logo{display:none}
+  .topbar{padding-left:8px;padding-right:8px;column-gap:6px}
+  .topbar .icon-btn{width:38px;min-width:38px;height:38px;min-height:38px;padding:0}
+  .who-btn .who-pen{display:none}
+  .who-btn{grid-template-columns:minmax(0,1fr);padding:2px 4px}
+}
+@media (max-width:560px){
+  .who-name,.who.long .who-name{white-space:nowrap}
+}
+input.otp{font-size:28px;letter-spacing:12px;text-align:center;font-variant-numeric:tabular-nums;max-width:260px;width:100%;padding:10px 12px}
+/* Профиль: қауіпті аймақ */
+.pf-danger{border-color:#f0c4bf}
+.pf-dt{display:flex;flex-direction:column;gap:3px;flex:1!important;width:auto!important;color:#14273f!important;font-weight:600}
+.pf-dt small{font-weight:400;font-size:13px;color:#6b7c93;line-height:1.4}
+.pf-danger .pf-kv{align-items:flex-start}
+/* Поштаны тексеру нәтижесі */
+.mail-st{margin:6px 0 0;font-size:14px;font-weight:600}
+.mail-st.good{color:#14834a}.mail-st.bad{color:#c0392b}.mail-st.wait{color:#6b7c93;font-weight:500}
+input.valid{border-color:#2e9b5f!important}
+/* Планшет/тар компьютер: жоғарғы панельдегі бәрі бір жолда */
+@media (min-width:561px){
+  .topbar{flex-wrap:nowrap}
+  .topbar>*{flex-shrink:0}
+  .topbar .who{flex:1 1 auto;min-width:0;flex-shrink:1}
+  .topbar .who-name,.topbar .who-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .tb-progress{flex:0 1 200px;min-width:90px}
+  .topbar .tb-spacer{flex:0 0 0;min-width:0}
+}
+@media (min-width:561px) and (max-width:900px){
+  .topbar{gap:8px}
+  .topbar .logo{font-size:16px;gap:8px}
+  .topbar .logo small{display:none}
+}
+@media (min-width:561px) and (max-width:720px){
+  .topbar .logo>div,.topbar .logo>span:not(:first-child){display:none}
+}
+/* Бүйірлік мәзір жоғарғы панельдің дәл астынан басталады */
+.sidenav{top:var(--tbh,64px)!important;height:calc(100vh - var(--tbh,64px));max-height:calc(100dvh - var(--tbh,64px))}
 /* Тар экран (телефон, кірістірілген терезе): ештеңе оңға шығып кетпеуі керек */
 html,body{max-width:100%;overflow-x:hidden}
 .auth-wrap>*,.auth-brand,.auth-card{min-width:0;max-width:100%}
@@ -973,6 +1088,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <section class="section" id="sec-cab-bank" aria-labelledby="h-cab-bank"></section>
     <section class="section" id="sec-cab-research" aria-labelledby="h-cab-research"></section>
     <section class="section" id="sec-cab-content" aria-labelledby="h-cab-content"></section>
+    <section class="section" id="sec-cab-profile" aria-labelledby="h-cab-profile"></section>
   </main>
 </div>
 </div>
@@ -4951,6 +5067,72 @@ const Crypto = {
 };
 const normEmail = e => String(e || '').trim().toLowerCase();
 const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normEmail(e));
+/* Мұғалім логині: пошта міндетті емес. 3–32 таңба: әріп, сан, нүкте, сызықша, астын сызу (бұрынғы пошта-логиндер де жарамды) */
+/* Жаңа логин: тек ағылшын әріптері, сандар және . _ - */
+const validNewLogin = e => /^[a-z0-9._-]{3,32}$/.test(normEmail(e));
+const validLogin = e => { const v = normEmail(e); return validEmail(v) || /^[a-z0-9а-яёәғқңөұүһі._-]{3,32}$/i.test(v); };
+/* ---------- Электрондық поштаның шын екенін тексеру ----------
+   1) формат; 2) жиі қателер (gmial.com → gmail.com); 3) бір реттік (уақытша) пошталарға тыйым;
+   4) домен шынымен хат қабылдай ма — DNS арқылы MX жазбасын тексеру. */
+const MAIL_FIX = {'gmial.com':'gmail.com','gmal.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmail.con':'gmail.com','gmail.ru':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmaill.com':'gmail.com','gmail.kz':'gmail.com','g-mail.com':'gmail.com','gmail.om':'gmail.com',
+  'mail.r':'mail.ru','mail.ry':'mail.ru','mai.ru':'mail.ru','mial.ru':'mail.ru','mail.com.ru':'mail.ru','yandex.r':'yandex.ru','yandex.kz.ru':'yandex.kz','yandeks.ru':'yandex.ru','yandex.com.ru':'yandex.ru',
+  'outlok.com':'outlook.com','outlook.co':'outlook.com','hotmal.com':'hotmail.com','hotmail.co':'hotmail.com','icloud.co':'icloud.com','iclod.com':'icloud.com','inbox.r':'inbox.ru','bk.r':'bk.ru','list.r':'list.ru'};
+const MAIL_TEMP = /(^|\.)(mailinator|yopmail|tempmail|temp-mail|10minutemail|guerrillamail|sharklasers|trashmail|getnada|dispostable|maildrop|throwawaymail|fakeinbox|mohmal|emailondeck|mintemail|tempr|discard)\./i;
+async function mxLookup(domain) {
+  /* true — хат қабылдайды, false — мұндай домен/пошта жоқ, null — тексеру мүмкін болмады (интернет жоқ т.б.) */
+  const ask = async (url, hdr) => {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
+    try { const r = await fetch(url, {headers:hdr || {}, signal:ctl.signal}); if (!r.ok) return null; return await r.json(); } catch (e) { return null; } finally { clearTimeout(t); }
+  };
+  const q = encodeURIComponent(domain);
+  let j = await ask('https://cloudflare-dns.com/dns-query?name=' + q + '&type=MX', {accept:'application/dns-json'});
+  if (!j) j = await ask('https://dns.google/resolve?name=' + q + '&type=MX');
+  if (!j) return null;
+  if (j.Status === 3) return false;                                   /* домен мүлдем жоқ */
+  if ((j.Answer || []).some(a => a.type === 15 && !/^0\s+\.?$/.test(String(a.data).trim()))) return true;
+  return false;                                                       /* MX жоқ — хат қабылдамайды */
+}
+async function checkEmail(raw) {
+  const e = normEmail(raw);
+  if (!validEmail(e) || /\.\.|^\.|\.@|@\.|[^a-z0-9._%+\-@]/i.test(e)) return {ok:false, msg:'Электрондық поштаны дұрыс жазыңыз (мысалы, name@gmail.com). Бос орын мен кириллица әріптері болмауы керек.'};
+  const [local, domain] = [e.slice(0, e.lastIndexOf('@')), e.slice(e.lastIndexOf('@') + 1)];
+  if (MAIL_FIX[domain]) return {ok:false, fix:local + '@' + MAIL_FIX[domain], msg:`«${domain}» деген пошта жоқ. Мүмкін, <b>${local}@${MAIL_FIX[domain]}</b> деп жазғыңыз келген шығар?`};
+  if (MAIL_TEMP.test(domain)) return {ok:false, msg:'Уақытша (бір реттік) поштаға тіркелуге болмайды. Өзіңіздің тұрақты поштаңызды жазыңыз.'};
+  if (domain === 'gmail.com' && !/^[a-z0-9](?:[a-z0-9.]{4,28})[a-z0-9]$/.test(local)) return {ok:false, msg:'Gmail поштасының аты 6–30 таңбадан тұрады: латын әріптері, сандар және нүкте ғана.'};
+  const mx = await mxLookup(domain);
+  if (mx === false) return {ok:false, msg:`«${domain}» доменінде пошта жоқ — мұндай поштаға хат бармайды. Поштаны тексеріп, қайта жазыңыз.`};
+  return {ok:true, email:e, verified:mx === true};
+}
+
+/* Аты-жөні шын ба: тек әріп, кемінде бір дауысты дыбыс, «Njjdjdjdj» сияқты жинақ болмауы керек */
+function nameIssue(n, what) {
+  const v = String(n || '').trim();
+  if (v.length < 2) return what + ' кемінде 2 әріптен тұруы керек.';
+  if (v.length > 30) return what + ' тым ұзын.';
+  if (!/^[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі' -]+$/.test(v)) return what + ' тек әріптерден тұруы керек (сан мен белгілерсіз).';
+  if (/[A-Za-z]/.test(v) && /[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(v)) return what + ': латын мен кирилл әріптерін араластырмаңыз.';
+  const w = v.toLowerCase().replace(/[' -]/g, '');
+  if (!/[aeiouyаәеёиоөуұүыіэюя]/.test(w)) return what + ' шын атқа ұқсамайды. Дұрыс жазыңыз.';
+  if (/(.)\1\1/.test(w)) return what + ' шын атқа ұқсамайды: бір әріп қатарынан 3 рет қайталанған.';
+  if (/[^aeiouyаәеёиоөуұүыіэюяьъ]{5,}/.test(w)) return what + ' шын атқа ұқсамайды. Дұрыс жазыңыз.';
+  if (w.length >= 6 && new Set(w).size <= 3) return what + ' шын атқа ұқсамайды. Дұрыс жазыңыз.';
+  return '';
+}
+/* Поштаға растау кодын жіберу / тексеру (Vercel-дегі /api/email-code). Қызмет қосылмаса — {missing:true} */
+async function emailCodeApi(body) {
+  try {
+    const r = await fetch('/api/email-code', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), cache:'no-store'});
+    if (r.status === 404 || r.status === 405) return {missing:true};
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!j) return {missing:true};
+    if (j.error === 'not_configured') return {missing:true};
+    return j;
+  } catch (e) { return {missing:true}; }
+}
+
+/* Мұғалім тіркелу коды (оқушылар мұғалім аккаунтын аша алмауы үшін). Код ашық жазылмайды — тек хэші. */
+const TEACHER_CODE_HASH = 'b5d8a7aade05d9b23539b55f2cf960da13bdd09a3188eab10072cabac92df6a6';
+async function teacherCodeOk(c) { return (await Crypto.sha('ez-teacher-code:' + String(c || '').trim())) === TEACHER_CODE_HASH; }
 const normName = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase().replace(/ё/g, 'е');
 const capName = s => String(s || '').trim().replace(/\s+/g, ' ').replace(/(^|[\s-])(\S)/g, (m, a, b) => a + b.toUpperCase());
 async function teacherIdOf(email) { return 'tc_' + (await Crypto.sha('teacher:' + normEmail(email))).slice(0, 24); }
@@ -4961,6 +5143,8 @@ const fullName = r => capName(((r && r.surname) || '') + ' ' + ((r && r.name) ||
 const initials = r => ((((r && r.surname) || '').charAt(0)) + (((r && r.name) || '').charAt(0))).toUpperCase() || '?';
 const sortRoster = L => L.sort((a, b) => fullName(a).localeCompare(fullName(b), 'kk'));
 const ONLINE_MS = 90000;
+/* Күн мен уақыт: 17.11.2026, 23:40 */
+const fmtDT = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
 /* Мәтіннен тізім: әр жолға бір оқушы «Тегі Аты». Нөмір, сызықша, үтір, таб алынып тасталады. */
 function parseRoster(text) {
   return String(text || '').split(/\r?\n/)
@@ -5027,7 +5211,7 @@ function openProfile() {
     const sur = capName($('#pfSur', b).value), nm = capName($('#pfName', b).value), school = $('#pfSchool', b).value.trim().replace(/\s+/g, ' '), out = $('#pfOut', b), btn = $('#pfGo', b);
     $('#pfSur', b).classList.toggle('invalid', sur.length < 2); $('#pfName', b).classList.toggle('invalid', nm.length < 2);
     if (sur.length < 2 || nm.length < 2) return out.innerHTML = msgHTML('warn', 'Тегіңіз бен атыңызды жазыңыз', '');
-    if (/\d/.test(sur + nm)) return out.innerHTML = msgHTML('warn', 'Тегі мен атында сан болмауы керек', '');
+    const nIss = nameIssue(nm, 'Аты') || nameIssue(sur, 'Тегі'); if (nIss) return out.innerHTML = msgHTML('warn', nIss, '');
     btn.disabled = true; out.innerHTML = '<p class="small muted">Сақталуда…</p>';
     try {
       await Store.update('teachers/' + Session.id, {surname:sur, name:nm, school});
@@ -5037,6 +5221,7 @@ function openProfile() {
       await Promise.all(L.map(c => Store.update('classes/' + c._id, {teacherName:tn, school}).catch(() => {})));
       Cab.classes.forEach(c => { c.teacherName = tn; c.school = school; });
       updateHeader(); closeModal(); toast('Профиль сақталды', 'ok');
+      if (current === 'cab-profile') SEC['cab-profile'].show();
     } catch (e) { btn.disabled = false; out.innerHTML = msgHTML('err', 'Сақтау мүмкін болмады', esc(storeErr(e))); }
   });
 }
@@ -5155,7 +5340,7 @@ function crumbHTML(topic, label) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-crumb]'); if (b) go('topic', {topic:b.dataset.crumb}); });
 
 /* ---------- Навигация ---------- */
-const SECTIONS = ['topic', 'problems', 'works', 'lab', 'tasks', 'tests', 'results', 'about', 'cab-summary', 'cab-works', 'cab-classes', 'cab-assign', 'cab-bank', 'cab-research', 'cab-content'].map(id => ({id}));
+const SECTIONS = ['topic', 'problems', 'works', 'lab', 'tasks', 'tests', 'results', 'about', 'cab-summary', 'cab-works', 'cab-classes', 'cab-assign', 'cab-bank', 'cab-research', 'cab-content', 'cab-profile'].map(id => ({id}));
 const STUDY_SECS = ['topic', 'problems', 'works', 'lab', 'tasks', 'tests'];
 function navKey(id) { return STUDY_SECS.includes(id) ? (isTeacher() ? 'cab-content' : 'topic:' + (S.curTopic || 't1')) : id; }
 function go(id, opts) {
@@ -5184,13 +5369,41 @@ function go(id, opts) {
   const h = el.querySelector('h1'); if (h && opts && opts.focus !== false) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll:true}); }
 }
 const stateDot = st => `<span class="tdot ${st}" aria-hidden="true"></span>`;
-function syncTopbarH() { const t = document.querySelector('.topbar'); if (t) document.documentElement.style.setProperty('--tbh', t.offsetHeight + 'px'); }
+/* Аты-жөні бір жолға сыймаса — екі жолға, ал «Мұғалім · мектеп» жасырылады */
+function fitWho() {
+  const w = $('#whoBox'); if (!w) return; w.classList.remove('long');
+  const n = w.querySelector('.who-name'), sub = w.querySelector('.who-sub'); if (!n) return;
+  n.style.fontSize = ''; if (sub) { sub.style.fontSize = ''; if (sub.dataset.full) sub.textContent = sub.dataset.full; }
+  if (!matchMedia('(max-width:560px)').matches) return;
+  /* Тегі мен аты бір жолда толық көрінуі үшін әріпті біртіндеп кішірейтеміз */
+  let f = parseFloat(getComputedStyle(n).fontSize) || 15;
+  while (n.scrollWidth > n.clientWidth + 1 && f > 11) { f -= 0.5; n.style.fontSize = f + 'px'; }
+  if (sub) {
+    if (!sub.dataset.full) sub.dataset.full = sub.textContent;
+    let g = parseFloat(getComputedStyle(sub).fontSize) || 12.5;
+    while (sub.scrollWidth > sub.clientWidth + 1 && g > 11) { g -= 0.5; sub.style.fontSize = g + 'px'; }
+    /* бәрібір сыймаса — тек сынып атауын қалдырамыз */
+    if (sub.scrollWidth > sub.clientWidth + 1 && sub.dataset.short) sub.textContent = sub.dataset.short;
+  }
+}
+(function () {
+  const run = () => requestAnimationFrame(fitWho);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', run);
+  window.addEventListener('load', run);
+  const w = document.getElementById('whoBox');
+  if (w && window.ResizeObserver) { let lastW = 0; new ResizeObserver(e => { const cw = Math.round(e[0].contentRect.width); if (cw !== lastW) { lastW = cw; run(); } }).observe(w); }
+})();
+window.addEventListener('resize', () => fitWho());
+function syncTopbarH() { const t = document.querySelector('.topbar'); if (t) document.documentElement.style.setProperty('--tbh', Math.round(t.getBoundingClientRect().height) + 'px'); }
 window.addEventListener('resize', () => syncTopbarH());
+/* Жоғарғы панельдің биіктігі өзгерсе (аты екі жолға түссе т.б.), мәзір дәл астынан ашылады */
+(function () { const t = document.querySelector('.topbar'); if (t && window.ResizeObserver) new ResizeObserver(() => syncTopbarH()).observe(t); })();
 function buildNav() {
   setTimeout(syncTopbarH, 0);
   const nl = $('#navList');
   if (isTeacher()) {
-    const items = [['cab-summary', 'Сынып қорытындысы'], ['cab-works', 'Оқушы жұмыстары'], ['cab-classes', 'Сыныптар'], ['cab-assign', 'Тапсырмаларды баптау'], ['cab-bank', 'Есептер мен жұмыстар банкі'], ['cab-research', 'Зерттеу'], ['cab-content', 'Оқу мазмұнын қарау'], ['profile', 'Профиль (аты-жөнім)']];
+    const items = [['cab-summary', 'Сынып қорытындысы'], ['cab-works', 'Оқушы жұмыстары'], ['cab-classes', 'Сыныптар'], ['cab-assign', 'Тапсырмаларды баптау'], ['cab-bank', 'Есептер мен жұмыстар банкі'], ['cab-research', 'Зерттеу'], ['cab-content', 'Оқу мазмұнын қарау'], ['cab-profile', 'Профиль']];
     $('#navHead').innerHTML = `<span class="nav-eyebrow">Мұғалім кабинеті</span><span class="nav-title">Тұрақты ток · 8 сынып</span>`;
     nl.innerHTML = items.map(([k, n]) => `<li><button data-nav="${k}">${navIcon(k)}<span>${n}</span></button></li>`).join('');
   } else {
@@ -5203,7 +5416,6 @@ function buildNav() {
   $$('#navList [data-nav]').forEach(b => b.addEventListener('click', () => {
     beep('click'); const k = b.dataset.nav;
     if (k === 'logout') return Auth.logout();
-    if (k === 'profile') { $('#sidenav').classList.remove('open'); return openProfile(); }
     if (k.startsWith('topic:')) { const t = k.slice(6); openTopicTab(t, (S.topicTab && S.topicTab[t]) || 'theory'); } else go(k);
   }));
 }
@@ -5214,7 +5426,7 @@ function navIcon(k) {
     'cab-classes':'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.6 3.6-6 7-6s6.2 2.4 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 1.8 6 5"/>',
     'cab-assign':'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>', 'cab-bank':'<path d="M4 5h16v4H4zM4 9v10h16V9M9 13h6"/>',
     'cab-research':'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8 11h6M11 8v6"/>', 'cab-content':'<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/>',
-    profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.3-6 8-6s7 2 8 6"/>',
+    'cab-profile':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.3-6 8-6s7 2 8 6"/>',
     results:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>'}[k] || '';
   return `<svg class="nico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 }
@@ -5228,10 +5440,11 @@ function updateHeader() {
   } else if (isTeacher()) {
     const u = Session.user || {};
     const tn = capName((u.surname || '') + ' ' + (u.name || ''));
-    who.innerHTML = `<button type="button" class="who-btn" id="whoEdit" title="Аты-жөнімді өзгерту" aria-label="${esc(tn)} — аты-жөнін өзгерту"><span class="who-name">${esc(tn)}</span><span class="who-sub">Мұғалім${u.school ? ' · ' + esc(u.school) : ''}</span><svg class="who-pen" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>`;
+    who.innerHTML = `<button type="button" class="who-btn" id="whoEdit" title="Аты-жөнімді өзгерту" aria-label="${esc(tn)} — аты-жөнін өзгерту"><span class="who-name" title="${esc(tn)}">${esc(tn)}</span>${(() => { const c = typeof Cab !== 'undefined' && Cab.cls ? Cab.cls() : null, sh = c ? esc(c.name) + ' сыныбы' : 'Мұғалім'; return `<span class="who-sub" data-short="${sh}">${sh + (u.school ? ' · ' + esc(u.school) : '')}</span>`; })()}<svg class="who-pen" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>`;
     $('#whoEdit').onclick = openProfile;
     $('#pointsBox').hidden = true; $('#progWrap').hidden = true;
   }
+  fitWho();
 }
 function initHeader() {
   const sb = $('#soundBtn');
@@ -5240,7 +5453,7 @@ function initHeader() {
   $('#aboutBtn').onclick = () => go('about');
   $('#logoutBtn').onclick = () => Auth.logout();
   const mt = $('#menuToggle');
-  mt.onclick = () => { const o = $('#sidenav').classList.toggle('open'); mt.setAttribute('aria-expanded', o); };
+  mt.onclick = () => { syncTopbarH(); const o = $('#sidenav').classList.toggle('open'); mt.setAttribute('aria-expanded', o); };
   updateHeader();
 }
 
@@ -6249,6 +6462,7 @@ const Cab = {
   async loadClasses() {
     try { this.classes = (await Store.list('classes', [['teacherId', '==', Session.id]])).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'kk')); } catch (e) { this.classes = []; }
     if (!this.cls()) this.cid = this.classes.find(c => c._id === S.cabCid) ? S.cabCid : (this.classes[0] ? this.classes[0]._id : null);
+    if (isTeacher()) updateHeader();
   },
   async load(force) {
     if (!this.cid) { this.data = {students:[], subs:[], reviews:[], progress:[]}; return; }
@@ -6259,7 +6473,7 @@ const Cab = {
     subs.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
     this.data = {students, subs, reviews, progress}; this.loadedFor = this.cid; this.t = Date.now();
   },
-  async setClass(cid) { this.cid = cid; S.cabCid = cid; save(); Assign.cfg = cid ? await Store.get('assign/' + cid).catch(() => null) : null; await this.load(true); },
+  async setClass(cid) { this.cid = cid; S.cabCid = cid; save(); updateHeader(); Assign.cfg = cid ? await Store.get('assign/' + cid).catch(() => null) : null; await this.load(true); },
   studentName(sid) { const s = this.data.students.find(x => x._id === sid); return s ? capName(s.surname + ' ' + s.name) : (this.data.subs.find(x => x.sid === sid) || {}).studentName || 'Оқушы'; },
   reviewOf(sub) { return this.data.reviews.find(r => r._id === sub._id) || null; },
   /* Тиімді кодтар: мұғалім түзеткен болса — мұғалімдікі, әйтпесе Claude, ол да болмаса — жергілікті алгоритм */
@@ -6288,8 +6502,18 @@ const Cab = {
       <button class="btn sec small" id="cabRefresh">Жаңарту</button></div></div>`;
   },
   bindBar(rerender) {
-    const s = $('#cabCls'); if (s) s.addEventListener('change', async () => { await this.setClass(s.value); rerender(); });
-    $('#cabRefresh').addEventListener('click', async () => { const b = $('#cabRefresh'); b.disabled = true; try { await this.load(true); } catch (e) { toast(storeErr(e), 'warn'); } rerender(); });
+    /* Әр бөлімде өз батырмасы бар: тек ағымдағы бөлімнің ішінен іздейміз */
+    const root = document.getElementById('sec-' + current) || document;
+    const s = root.querySelector('#cabCls'); if (s) s.addEventListener('change', async () => { await this.setClass(s.value); rerender(); });
+    const b = root.querySelector('#cabRefresh'); if (!b) return;
+    b.addEventListener('click', async () => {
+      if (b.disabled) return; b.disabled = true; b.classList.add('busy'); const t = b.textContent; b.textContent = 'Жаңартылуда…';
+      let ok = true;
+      try { await this.loadClasses(); await this.load(true); } catch (e) { ok = false; toast('Жаңарту мүмкін болмады: ' + storeErr(e), 'warn'); }
+      b.textContent = t; b.disabled = false; b.classList.remove('busy');
+      await rerender();
+      if (ok) { const d = new Date(), p = n => String(n).padStart(2, '0'); toast('Деректер жаңартылды · ' + p(d.getHours()) + ':' + p(d.getMinutes()), 'ok'); }
+    });
   },
   noClass() { return `<div class="empty"><h2>Әлі сынып жоқ</h2><p>Алдымен сынып құрыңыз: оқушылар кіргенде сол сыныпты таңдайды.</p><button class="btn" data-cgo="cab-classes">Сынып құру</button></div>`; },
   async guard(el, title, fn) {
@@ -6555,11 +6779,13 @@ SEC['cab-classes'] = {
     const ST = {online:['Қазір онлайн', 'green'], seen:['Кірген', ''], never:['Кірмеген', 'gray'], kicked:['Шығарылған', 'red']};
     const kp = [[R.length, 'тізімде'], [k('online') + k('seen'), 'платформаға кірген'], [k('online'), 'қазір онлайн'], [k('never'), 'әлі кірмеген']];
     if (k('kicked')) kp.push([k('kicked'), 'шығарылған']);
-    const dt = t => new Date(t).toLocaleString('kk-KZ', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+    const dt = fmtDT;
     return `<div class="kpis jr-k">${kp.map(x => `<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
       ${R.length ? `<div class="jr-wrap"><table class="jr-tbl"><thead><tr><th class="jr-n">№</th><th class="jr-name">Оқушының аты-жөні</th><th>Күйі</th><th>Соңғы кіру</th><th>Прогресс</th><th>Ұпай</th><th>Жұмыс</th><th class="jr-acts">Әрекет</th></tr></thead><tbody>
         ${R.map((r, i) => { const d = this.stuDoc(r.sid), s = sts[i], p = Cab.data.progress.find(x => x._id === r.sid), sm = p && p.summary, n = Cab.data.subs.filter(x => x.sid === r.sid).length, id = esc(r.sid);
-          return `<tr class="${s === 'kicked' ? 'is-kicked' : ''}"><td class="jr-n">${i + 1}</td><td class="jr-name">${esc(fullName(r))}</td>
+          const pills = [sm ? `<span class="jr-kv">Орындады <b>${sm.completed}/${sm.total}</b></span>` : '', sm ? `<span class="jr-kv">Ұпай <b>${sm.points}</b></span>` : '', n ? `<span class="jr-kv">Жұмыс <b>${n}</b></span>` : ''].join('');
+          const meta = `<span class="jr-ml"><span class="jr-st ${s}"><i></i>${ST[s][0]}</span>${d && d.lastSeen ? `<span class="jr-time">${dt(d.lastSeen)}</span>` : ''}</span>${pills ? `<span class="jr-ml">${pills}</span>` : ''}`;
+          return `<tr class="${s === 'kicked' ? 'is-kicked' : ''}"><td class="jr-n">${i + 1}</td><td class="jr-name"><span class="jr-nm">${esc(fullName(r))}</span><div class="jr-meta">${meta}</div></td>
             <td><span class="jr-st ${s}"><i></i>${ST[s][0]}</span></td>
             <td class="jr-c">${d && d.lastSeen ? dt(d.lastSeen) : '—'}</td>
             <td class="jr-c">${sm ? `<div class="pbar2 mini"><i style="width:${sm.total ? Math.round(sm.completed / sm.total * 100) : 0}%"></i></div>${sm.completed}/${sm.total}` : '—'}</td>
@@ -6567,7 +6793,7 @@ SEC['cab-classes'] = {
             <td class="jr-acts"><div class="jr-act">
               <button class="jr-b" data-act="info" data-r="${id}" ${d ? '' : 'disabled'} title="${d ? 'Нәтижелері' : 'Оқушы әлі кірмеген'}" aria-label="${esc(fullName(r))}: толығырақ"><span class="jr-bt">Толығырақ</span><svg class="jr-bi" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
               <button class="jr-b ic" data-act="ren" data-r="${id}" title="Аты-жөнін өзгерту" aria-label="${esc(fullName(r))}: аты-жөнін өзгерту">✎</button>
-              <button class="jr-b ic jr-more" data-act="menu" data-r="${id}" title="Шығару немесе өшіру" aria-label="${esc(fullName(r))}: шығару немесе өшіру" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></button></div></td></tr>`; }).join('')}</tbody></table></div>`
+              <button class="jr-b ic jr-more" data-act="menu" data-r="${id}" title="Шығару немесе өшіру" aria-label="${esc(fullName(r))}: шығару немесе өшіру" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div></td></tr>`; }).join('')}</tbody></table></div>`
         : '<div class="empty"><p>Тізім бос. Төменде «Тізімге оқушы қосу» арқылы оқушыларды қосыңыз.</p></div>'}
       <p class="small muted jr-note"><b>☰</b> батырмасы арқылы: <b>Шығару</b> — оқушы платформадан бірден шығарылады және қайта кіре алмайды, бірақ тізімнен ештеңе өшпейді, нәтижелері сақталады. <b>Қайтару</b> қайта кіруге рұқсат береді. <b>Өшіру</b> — оқушыны тізімнен және оның нәтижелерін толық өшіреді.</p>`;
   },
@@ -6718,12 +6944,144 @@ SEC['cab-classes'] = {
     const codes = {}; subs.forEach(x => Cab.effCodes(x).forEach(c => codes[c.code] = (codes[c.code] || 0) + 1));
     const ce = Object.entries(codes).sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...ce.map(c => c[1]));
     const b = openModal(esc(capName(s.surname + ' ' + s.name)), `
-      <p class="small muted">Алғаш кірген: ${s.firstSeen || s.created ? new Date(s.firstSeen || s.created).toLocaleString('kk-KZ') : '—'} · соңғы кіру: ${s.lastSeen ? new Date(s.lastSeen).toLocaleString('kk-KZ') : '—'}</p>
+      <p class="small muted">Алғаш кірген: ${s.firstSeen || s.created ? fmtDT(s.firstSeen || s.created) : '—'} · соңғы кіру: ${s.lastSeen ? fmtDT(s.lastSeen) : '—'}</p>
       <div class="kpis">${sm ? [[sm.points, 'ұпай'], [sm.completed + ' / ' + sm.total, 'орындалды'], [sm.acc + '%', 'дұрыс жауап'], [subs.length, 'жіберілген жұмыс']].map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('') : '<p class="muted">Прогресс деректері әлі жоқ.</p>'}</div>
       ${sm ? `<h3>Тақырыптар бойынша орындалуы</h3>${hbars(TOPICS.map(t => ({label:t.short, value:(sm.topics[t.id] || {}).done || 0})))}` : ''}
       <h3>Қателер (жіберілген жұмыстар бойынша)</h3>${ce.length ? hbars(ce.map(([c, n]) => ({label:c + ' · ' + codeName(c), value:n / mx * 100, text:n + ' рет', color:'#c46a16'}))) : '<p class="muted">Қате тіркелмеген.</p>'}
       <div class="btn-row"><button class="btn" id="stuWorks">Жұмыстарын ашу</button></div>`);
     $('#stuWorks', b).addEventListener('click', () => { Cab.filt = {topic:'', kind:'', status:'', code:'', q:'', sid}; Cab.detail = null; go('cab-works'); });
+  }
+};
+
+
+/* ---------------- Мұғалімнің толық профилі ---------------- */
+SEC['cab-profile'] = {
+  init(el) { this.el = el; },
+  async show() {
+    const el = this.el;
+    el.innerHTML = this.headHTML() + '<p class="muted">Деректер жүктелуде…</p>';
+    this.bindHead();
+    let classes = [], students = [], subs = [], reviews = [];
+    try {
+      const w = [['teacherId', '==', Session.id]];
+      [classes, students, subs, reviews] = await Promise.all([Store.list('classes', w), Store.list('students', w).catch(() => []), Store.list('subs', w).catch(() => []), Store.list('reviews', w).catch(() => [])]);
+    } catch (e) { el.insertAdjacentHTML('beforeend', msgHTML('warn', 'Деректер толық жүктелмеді', esc(storeErr(e)))); }
+    if (current !== 'cab-profile') return;
+    classes.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'kk', {numeric:true}));
+    const now = Date.now(), live = new Set(classes.map(c => c._id));
+    const st = students.filter(x => live.has(x.classId)), sb = subs.filter(x => live.has(x.classId));
+    const rv = new Set(reviews.map(x => x._id));
+    const rosterN = classes.reduce((a, c) => a + (Array.isArray(c.roster) ? c.roster.length : 0), 0);
+    const online = st.filter(x => now - (x.lastSeen || 0) < ONLINE_MS).length;
+    const unchecked = sb.filter(x => !rv.has(x._id)).length;
+    const MON = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+    const dts = t => { const d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear() + ' ж.'; };
+    const u = Session.user || {};
+    const stat = [[classes.length, 'сынып'], [rosterN, 'оқушы'], [st.length, 'кірген'], [online, 'қазір онлайн']];
+    el.innerHTML = this.headHTML() + `
+      <div class="pf-stats">${stat.map(x => `<div class="pf-s"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+      ${unchecked ? `<button class="pf-note" id="pfWorks"><span class="pf-note-n">${unchecked}</span><span class="pf-note-t"><b>жұмыс тексеруді күтіп тұр</b><span>Барлығы ${sb.length} жұмыс жіберілген</span></span><span class="pf-arrow" aria-hidden="true">→</span></button>` : ''}
+      <section class="pf-sec">
+        <div class="pf-sec-h"><h2>Сыныптар</h2><button class="pf-link" id="pfNewCls">+ Жаңа сынып</button></div>
+        ${classes.length ? `<div class="pf-list">${classes.map(c => { const R = Array.isArray(c.roster) ? c.roster : [], cs = st.filter(x => x.classId === c._id), on = cs.filter(x => now - (x.lastSeen || 0) < ONLINE_MS).length, w = sb.filter(x => x.classId === c._id).length, pc = R.length ? Math.round(cs.length / R.length * 100) : 0;
+          return `<button class="pf-row" data-open="${esc(c._id)}"><span class="pf-cn">${esc(c.name)}</span>
+            <span class="pf-ri"><span class="pf-rt">${R.length} оқушы${on ? ` <em>· ${on} онлайн</em>` : ''}</span>
+              <span class="pf-bar" title="${cs.length} оқушы кірген"><i style="width:${pc}%"></i></span>
+              <span class="pf-rs">${cs.length} / ${R.length} кірген${w ? ` · ${w} жұмыс` : ''}</span></span>
+            <span class="pf-arrow" aria-hidden="true">→</span></button>`; }).join('')}</div>`
+          : `<p class="pf-empty">Әлі сынып жоқ. Сынып құрып, оқушылар тізімін енгізіңіз — журнал өзі жасалады.</p>`}
+      </section>
+      <section class="pf-sec">
+        <div class="pf-sec-h"><h2>Аккаунт</h2></div>
+        <div class="pf-list">
+          <div class="pf-kv"><span>Логин</span><b>${esc(u.email || '—')}</b></div>
+          ${u.created ? `<div class="pf-kv"><span>Тіркелген</span><b>${dts(u.created)}</b></div>` : ''}
+          <div class="pf-kv"><span>Құпиясөз</span><b>${u.passChanged ? 'өзгертілген: ' + dts(u.passChanged) : '••••••••'}</b><button class="pf-link" id="pwToggle" aria-expanded="false" aria-controls="pwForm">Өзгерту</button></div>
+          <form id="pwForm" class="pf-pw" novalidate hidden>
+            <label class="f" for="pwOld">Қазіргі құпиясөз</label><input id="pwOld" type="password" autocomplete="current-password">
+            <label class="f" for="pwNew">Жаңа құпиясөз</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="кемінде 8 таңба, әріп пен сан">
+            <label class="f" for="pwNew2">Қайталаңыз</label><input id="pwNew2" type="password" autocomplete="new-password">
+            <div id="pwOut" aria-live="polite"></div>
+            <div class="btn-row"><button class="btn small" type="submit" id="pwGo">Сақтау</button><button class="btn sec small" type="button" id="pwCancel">Бас тарту</button></div>
+          </form>
+          <button class="pf-kv pf-out" id="pfOut"><span>Платформадан шығу</span></button>
+        </div>
+      </section>
+      <section class="pf-sec">
+        <div class="pf-sec-h"><h2>Қауіпті аймақ</h2></div>
+        <div class="pf-list pf-danger">
+          <div class="pf-kv"><span class="pf-dt">Аккаунтты өшіру<small>Аккаунт, барлық сыныптар, оқушылар тізімі, олардың нәтижелері мен жұмыстары, есептер банкі толық өшіріледі. Қайтару мүмкін емес.</small></span><button class="btn danger small" id="delAcc" aria-expanded="false" aria-controls="delForm">Өшіру</button></div>
+          <form id="delForm" class="pf-pw" novalidate hidden>
+            <p class="small"><b>Растау үшін</b> құпиясөзіңізді жазыңыз және төмендегі өріске <b>ӨШІРУ</b> деп жазыңыз.</p>
+            <label class="f" for="delPass">Құпиясөз</label><input id="delPass" type="password" autocomplete="current-password">
+            <label class="f" for="delWord">«ӨШІРУ» деп жазыңыз</label><input id="delWord" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <div id="delOut" aria-live="polite"></div>
+            <div class="btn-row"><button class="btn danger small" type="submit" id="delGo">Аккаунтты біржола өшіру</button><button class="btn sec small" type="button" id="delNo">Бас тарту</button></div>
+          </form>
+        </div>
+      </section>`;
+    this.bindHead();
+    const wb = $('#pfWorks'); if (wb) wb.addEventListener('click', () => { Cab.filt = {topic:'', kind:'', status:'', code:'', q:'', sid:''}; go('cab-works'); });
+    $('#pfNewCls').addEventListener('click', async () => { go('cab-classes'); setTimeout(() => { const b = $('#newBlock'); if (b) b.scrollIntoView({behavior:'smooth'}); }, 900); });
+    $$('[data-open]', el).forEach(b => b.addEventListener('click', async () => { b.disabled = true; try { await Cab.loadClasses(); await Cab.setClass(b.dataset.open); } catch (e) {} go('cab-classes'); }));
+    $('#pfOut').addEventListener('click', () => Auth.logout());
+    $('#pwForm').addEventListener('submit', e => { e.preventDefault(); this.changePass(); });
+    const pt = $('#pwToggle'), pf = $('#pwForm'), tog = open => { pf.hidden = !open; pt.setAttribute('aria-expanded', String(open)); pt.hidden = open; if (open) $('#pwOld').focus(); else { pf.reset(); $('#pwOut').innerHTML = ''; } };
+    pt.addEventListener('click', () => tog(true)); $('#pwCancel').addEventListener('click', () => { tog(false); pt.focus(); });
+    const da = $('#delAcc'), df = $('#delForm'), dtog = open => { df.hidden = !open; da.setAttribute('aria-expanded', String(open)); da.hidden = open; if (open) $('#delPass').focus(); else { df.reset(); $('#delOut').innerHTML = ''; } };
+    da.addEventListener('click', () => dtog(true)); $('#delNo').addEventListener('click', () => { dtog(false); da.focus(); });
+    df.addEventListener('submit', e => { e.preventDefault(); this.deleteAccount(); });
+  },
+  headHTML() {
+    const u = Session.user || {}, nm = capName((u.surname || '') + ' ' + (u.name || ''));
+    return `<header class="pf-head">
+        <span class="pf-av" aria-hidden="true">${esc(initials(u))}</span>
+        <div class="pf-hi"><h1 id="h-cab-profile" class="pf-name">${esc(nm)}</h1>
+          <span class="pf-line">Мұғалім${u.school ? ' · ' + esc(u.school) : ''}</span></div>
+        <button class="pf-link pf-edit" id="pfEdit">Өзгерту</button>
+      </header>`;
+  },
+  bindHead() { const b = $('#pfEdit'); if (b) b.addEventListener('click', openProfile); },
+  async deleteAccount() {
+    const pass = $('#delPass').value, word = $('#delWord').value.trim().toUpperCase(), out = $('#delOut'), btn = $('#delGo');
+    if (!pass) { $('#delPass').classList.add('invalid'); return out.innerHTML = msgHTML('warn', 'Құпиясөзді жазыңыз', ''); }
+    if (word !== 'ӨШІРУ' && word !== 'OSHIRU') { $('#delWord').classList.add('invalid'); return out.innerHTML = msgHTML('warn', 'Өріске «ӨШІРУ» деп жазыңыз', 'Бұл — аккаунтты кездейсоқ өшіріп алмау үшін.'); }
+    btn.disabled = true; $('#delNo').disabled = true; out.innerHTML = '<p class="small muted">Құпиясөз тексерілуде…</p>';
+    try {
+      const tid = Session.id, u = await Store.get('teachers/' + tid);
+      if (!u || (await Crypto.hash(pass, u.salt, u.iter || 150000)) !== u.hash) { btn.disabled = false; $('#delNo').disabled = false; $('#delPass').classList.add('invalid'); return out.innerHTML = msgHTML('err', 'Құпиясөз қате', ''); }
+      out.innerHTML = '<p class="small muted">Деректер өшірілуде… Бетті жаппаңыз.</p>';
+      const w = [['teacherId', '==', tid]], L = q => Store.list(q, w).catch(() => []);
+      const [cls, st, subs, rv, bank] = await Promise.all([L('classes'), L('students'), L('subs'), L('reviews'), L('bank')]);
+      /* алдымен сыныптарды өшіреміз — оқушылар бірден кіре алмайды */
+      await Promise.all(cls.map(c => Store.del('classes/' + c._id).catch(() => {})));
+      const sids = new Set(st.map(x => x._id)); cls.forEach(c => (c.roster || []).forEach(r => sids.add(r.sid)));
+      const paths = [...new Set([].concat(
+        cls.flatMap(c => ['assign/' + c._id, 'summaries/' + c._id]),
+        [...sids].flatMap(x => ['students/' + x, 'progress/' + x]),
+        subs.map(x => 'subs/' + x._id), rv.map(x => 'reviews/' + x._id), bank.map(x => 'bank/' + x._id)))];
+      for (let i = 0; i < paths.length; i += 8) await Promise.all(paths.slice(i, i + 8).map(pt => Store.del(pt).catch(() => {})));
+      await Store.del('teachers/' + tid);
+      try { localStorage.removeItem('ez_state_' + tid); } catch (e) {}
+      Auth.reset(); Auth.show('choose');
+      toast('Аккаунт және оның барлық деректері өшірілді', 'ok');
+    } catch (e) { btn.disabled = false; $('#delNo').disabled = false; out.innerHTML = msgHTML('err', 'Өшіру аяқталмады', esc(storeErr(e)) + ' Қайта байқап көріңіз.'); }
+  },
+  async changePass() {
+    const o = $('#pwOld').value, p = $('#pwNew').value, p2 = $('#pwNew2').value, out = $('#pwOut'), btn = $('#pwGo');
+    ['#pwOld', '#pwNew', '#pwNew2'].forEach(x => $(x).classList.remove('invalid'));
+    if (!o) { $('#pwOld').classList.add('invalid'); return out.innerHTML = msgHTML('warn', 'Қазіргі құпиясөзді жазыңыз', ''); }
+    const iss = Auth.passIssue(p, p2); if (iss) { $('#pwNew').classList.add('invalid'); return out.innerHTML = msgHTML('warn', iss, ''); }
+    if (o === p) return out.innerHTML = msgHTML('warn', 'Жаңа құпиясөз қазіргісімен бірдей', '');
+    btn.disabled = true; out.innerHTML = '<p class="small muted">Тексерілуде…</p>';
+    try {
+      const u = await Store.get('teachers/' + Session.id);
+      if (!u || (await Crypto.hash(o, u.salt, u.iter || 150000)) !== u.hash) { btn.disabled = false; $('#pwOld').classList.add('invalid'); return out.innerHTML = msgHTML('err', 'Қазіргі құпиясөз қате', ''); }
+      const salt = Crypto.salt(), upd = {salt, iter:150000, hash:await Crypto.hash(p, salt), passChanged:Date.now()};
+      await Store.update('teachers/' + Session.id, upd); Object.assign(Session.user, upd); try { Session.save(); } catch (e) {}
+      $('#pwForm').reset(); btn.disabled = false; out.innerHTML = msgHTML('ok', 'Құпиясөз өзгертілді', 'Келесі жолы жаңа құпиясөзбен кіресіз.');
+      toast('Құпиясөз өзгертілді', 'ok'); setTimeout(() => { if (current === 'cab-profile') this.show(); }, 1800);
+    } catch (e) { btn.disabled = false; out.innerHTML = msgHTML('err', 'Сақтау мүмкін болмады', esc(storeErr(e))); }
   }
 };
 
@@ -7026,7 +7384,7 @@ SEC.about = {
           <li>Есепті қадам бойынша шеш және «Тексеру» батырмасын бас. Жүйе қай қадамда қате жібергеніңді көрсетеді.</li>
           <li>Жұмысты аяқтаған соң «Мұғалімге жіберу» батырмасын бас. Мұғалімнің пікірін сол жерден және «Менің нәтижелерім» бөлімінен көресің.</li></ol></div>
         <div class="card"><h2>Мұғалімге</h2><ol>
-          <li>«Мұғалім» → «Тіркелу»: логин ретінде электрондық поштаңызды жазып, құпиясөз қойыңыз. Берілген қалпына келтіру кодын сақтап қойыңыз.</li>
+          <li>«Мұғалім» → «Тіркелу»: тегіңіз бен атыңызды жазыңыз, логин ойлап табыңыз, құпиясөзді екі рет енгізіп, мұғалім кодын жазыңыз. Кейін логин мен құпиясөз арқылы кіресіз.</li>
           <li>«Сыныптар» бөлімінде сынып құрып (мысалы, 8А), оқушылар тізімін енгізіңіз — журнал автоматты жасалады. Оқушылар кіргенде сыныпты, содан кейін тізімнен өз атын таңдайды. Журналдан кім кіргенін, кім қазір онлайн екенін көресіз; оқушыны шығаруға немесе тізімнен өшіруге болады.</li>
           <li>«Тапсырмаларды баптау» бөлімінде әр тақырыпқа функционалдық тапсырмаларды, деңгейлік есептерді (A, B, C) және зертханалық жұмыстарды тағайындаңыз. Өз есебіңізді «Банк» бөлімінде қосасыз.</li>
           <li>Оқушы жұмысты жібергенде жүйе оны автоматты талдайды. «Сынып қорытындысы» сыныптың ең жиі қателерін, ал «Оқушы жұмыстары» әр оқушының толық шешімін көрсетеді. Диагнозды растап немесе түзетіп, оқушыға пікір жазыңыз.</li></ol></div>
@@ -7078,7 +7436,7 @@ const Auth = {
     return `${d && d.msg ? `<div class="msg warn" role="alert"><b>Сен платформадан шығарылдың</b>${esc(d.msg)}</div>` : ''}<h1 class="auth-h">Платформаға кіру</h1><p class="auth-lead">Кім ретінде кіресің?</p>
       <div class="choice-row">
         <button class="choice" data-role="student"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 24 9l20 9-20 9z"/><path d="M12 22v9c0 3 5.5 6 12 6s12-3 12-6v-9"/><path d="M44 18v10"/></svg><b>Оқушы</b><span>Сыныбыңды таңдап, тізімнен атыңды тап</span></button>
-        <button class="choice" data-role="teacher"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="24" rx="2"/><path d="M14 40h20M24 32v8M13 24l7-7 5 5 9-9"/></svg><b>Мұғалім</b><span>Электрондық пошта мен құпиясөз арқылы</span></button>
+        <button class="choice" data-role="teacher"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="24" rx="2"/><path d="M14 40h20M24 32v8M13 24l7-7 5 5 9-9"/></svg><b>Мұғалім</b><span>Логин мен құпиясөз арқылы</span></button>
       </div>`;
   },
   b_choose() { $$('#authCard [data-role]').forEach(b => b.addEventListener('click', () => this.show(b.dataset.role === 'student' ? 'student' : 'tlogin'))); },
@@ -7168,29 +7526,31 @@ const Auth = {
   s_tlogin(d) {
     return `<button class="linkbtn back" data-back="choose">← Артқа</button><h1 class="auth-h">Мұғалім ретінде кіру</h1>
       <form id="tlForm" novalidate>
-        <label class="f" for="tlEmail">Логин (электрондық пошта)</label><input id="tlEmail" type="email" inputmode="email" autocomplete="username" value="${esc(d.email || '')}" placeholder="name@mektep.kz" required>
+        <label class="f" for="tlLogin">Логин</label><input id="tlLogin" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" value="${esc(d.login || d.email || '')}" required>
         <label class="f" for="tlPass">Құпиясөз</label><div class="pass-row"><input id="tlPass" type="password" autocomplete="current-password" required><button type="button" class="btn sec small" data-eye="tlPass" aria-label="Құпиясөзді көрсету">Көрсету</button></div>
         <div id="tlErr" aria-live="polite"></div>${d.msg ? `<div class="msg ok">${esc(d.msg)}</div>` : ''}
         <button class="btn big" type="submit" id="tlGo">Кіру</button></form>
-      <div class="auth-links"><button class="linkbtn" id="toReg">Тіркелу</button><button class="linkbtn" id="toReset">Құпиясөзді ұмыттым</button></div>`;
+      <div class="auth-links"><button class="linkbtn" id="toReg">Тіркелу</button><button class="linkbtn" id="toForgot">Құпиясөзді ұмыттым</button></div>
+      <div id="forgotBox" hidden><p class="small muted">Құпиясөзді ұмытсаңыз, платформа авторына (Айнамкулова Сауле) хабарласыңыз немесе жаңа логинмен қайта тіркеліңіз.</p></div>`;
   },
   b_tlogin() {
     $('[data-back]').addEventListener('click', () => this.show('choose'));
     this.eyes();
-    $('#toReg').addEventListener('click', () => this.show('treg', {email:$('#tlEmail').value}));
-    $('#toReset').addEventListener('click', () => this.show('treset', {email:$('#tlEmail').value}));
+    $$('#tlForm input').forEach(i => i.addEventListener('input', () => i.classList.remove('invalid')));
+    $('#toReg').addEventListener('click', () => this.show('treg', {login:$('#tlLogin').value}));
+    $('#toForgot').addEventListener('click', () => { $('#forgotBox').hidden = false; });
     $('#tlForm').addEventListener('submit', async ev => {
       ev.preventDefault();
-      const email = normEmail($('#tlEmail').value), pass = $('#tlPass').value, btn = $('#tlGo');
-      $('#tlEmail').classList.toggle('invalid', !validEmail(email)); $('#tlPass').classList.toggle('invalid', !pass);
-      if (!validEmail(email)) return this.err('tlErr', 'Электрондық поштаны дұрыс жаз (мысалы, name@mektep.kz).');
-      if (!pass) return this.err('tlErr', 'Құпиясөзді жаз.');
+      const login = normEmail($('#tlLogin').value), pass = $('#tlPass').value, btn = $('#tlGo');
+      $('#tlLogin').classList.toggle('invalid', !validLogin(login)); $('#tlPass').classList.toggle('invalid', !pass);
+      if (!validLogin(login)) return this.err('tlErr', 'Логиніңізді жазыңыз.');
+      if (!pass) return this.err('tlErr', 'Құпиясөзді жазыңыз.');
       this.err('tlErr', ''); this.busy(btn, true, 'Тексерілуде…');
       try {
-        const tid = await teacherIdOf(email), u = await Store.get('teachers/' + tid);
-        if (!u) { this.busy(btn, false); return this.err('tlErr', 'Бұл поштамен тіркелген мұғалім табылмады. Поштаны тексер немесе тіркел.'); }
+        const tid = await teacherIdOf(login), u = await Store.get('teachers/' + tid);
+        if (!u) { this.busy(btn, false); $('#tlLogin').classList.add('invalid'); return this.err('tlErr', 'Мұндай логинмен тіркелген мұғалім табылмады. Логинді тексеріңіз немесе тіркеліңіз.'); }
         const h = await Crypto.hash(pass, u.salt, u.iter || 150000);
-        if (h !== u.hash) { this.busy(btn, false); $('#tlPass').classList.add('invalid'); return this.err('tlErr', 'Құпиясөз қате. Қайта жазып көр немесе «Құпиясөзді ұмыттым» батырмасын бас.'); }
+        if (h !== u.hash) { this.busy(btn, false); $('#tlPass').classList.add('invalid'); return this.err('tlErr', 'Құпиясөз қате.'); }
         await this.enterTeacher(tid, u);
       } catch (e) { this.busy(btn, false); this.err('tlErr', esc(storeErr(e))); }
     });
@@ -7207,87 +7567,161 @@ const Auth = {
   s_treg(d) {
     return `<button class="linkbtn back" data-back="tlogin">← Кіру бетіне</button><h1 class="auth-h">Мұғалім ретінде тіркелу</h1>
       <form id="trForm" novalidate>
-        <div class="f2"><label class="f" for="trSur">Тегі</label><input id="trSur" type="text" autocomplete="family-name" maxlength="40" required>
-        <label class="f" for="trName">Аты</label><input id="trName" type="text" autocomplete="given-name" maxlength="40" required></div>
-        <label class="f" for="trSchool">Мектеп</label><input id="trSchool" type="text" maxlength="80" placeholder="Мысалы: Астана қ., №45 мектеп-лицей">
-        <label class="f" for="trEmail">Логин (электрондық пошта)</label><input id="trEmail" type="email" inputmode="email" autocomplete="username" value="${esc(d.email || '')}" required>
+        <div class="f2m"><div><label class="f" for="trSur">Тегі</label><input id="trSur" type="text" autocomplete="family-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" required></div>
+        <div><label class="f" for="trName">Аты</label><input id="trName" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" required></div></div>
+        <label class="f" for="trLogin">Логин</label><input id="trLogin" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" value="${esc(d.login || d.email || '')}" required>
+        <p class="small muted">Логин: тек ағылшын әріптері (a–z), сандар және «_», «.», «-» таңбалары. 3–32 таңба, бос орынсыз.</p>
         <label class="f" for="trPass">Құпиясөз</label><div class="pass-row"><input id="trPass" type="password" autocomplete="new-password" required><button type="button" class="btn sec small" data-eye="trPass" aria-label="Құпиясөзді көрсету">Көрсету</button></div>
-        <label class="f" for="trPass2">Құпиясөзді қайталау</label><input id="trPass2" type="password" autocomplete="new-password" required>
+        <label class="f" for="trPass2">Құпиясөзді қайта жазыңыз</label><div class="pass-row"><input id="trPass2" type="password" autocomplete="new-password" required><button type="button" class="btn sec small" data-eye="trPass2" aria-label="Құпиясөзді көрсету">Көрсету</button></div>
         <p class="small muted">Кемінде 8 таңба, әріп пен сан болуы керек.</p>
+        <label class="f" for="trCode">Мұғалім коды</label><input id="trCode" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="мұғалімдерге берілген код" required>
         <div id="trErr" aria-live="polite"></div>
         <button class="btn big" type="submit" id="trGo">Тіркелу</button></form>`;
   },
   b_treg() {
-    $('[data-back]').addEventListener('click', () => this.show('tlogin', {email:$('#trEmail').value}));
+    $('[data-back]').addEventListener('click', () => this.show('tlogin', {login:$('#trLogin').value}));
     this.eyes();
+    $$('#trForm input').forEach(i => i.addEventListener('input', () => i.classList.remove('invalid')));
+    /* логинге рұқсат етілмеген таңбаларды бірден алып тастау */
+    const lg = $('#trLogin'); lg.addEventListener('input', () => { const v = lg.value.replace(/\s/g, '').replace(/[^A-Za-z0-9._-]/g, ''); if (v !== lg.value) { lg.value = v; this.err('trErr', 'Логинге тек ағылшын әріптері, сандар және «_», «.», «-» жазылады.'); } });
     $('#trForm').addEventListener('submit', async ev => {
       ev.preventDefault();
-      const sur = capName($('#trSur').value), nm = capName($('#trName').value), school = $('#trSchool').value.trim(), email = normEmail($('#trEmail').value), p = $('#trPass').value, p2 = $('#trPass2').value, btn = $('#trGo');
-      $('#trSur').classList.toggle('invalid', sur.length < 2); $('#trName').classList.toggle('invalid', nm.length < 2); $('#trEmail').classList.toggle('invalid', !validEmail(email));
-      if (sur.length < 2 || nm.length < 2) return this.err('trErr', 'Тегіңіз бен атыңызды жазыңыз.');
-      if (!validEmail(email)) return this.err('trErr', 'Электрондық поштаны дұрыс жазыңыз.');
-      const pi = this.passIssue(p, p2); $('#trPass').classList.toggle('invalid', !!pi && pi.indexOf('сәйкес') < 0); $('#trPass2').classList.toggle('invalid', pi.indexOf('сәйкес') >= 0);
-      if (pi) return this.err('trErr', pi);
+      const sur = capName($('#trSur').value), nm = capName($('#trName').value);
+      const login = normEmail($('#trLogin').value), p = $('#trPass').value, p2 = $('#trPass2').value, tcode = $('#trCode').value, btn = $('#trGo');
+      const si = nameIssue(sur, 'Тегі'), ni = nameIssue(nm, 'Аты');
+      $('#trSur').classList.toggle('invalid', !!si); $('#trName').classList.toggle('invalid', !!ni);
+      if (si || ni) return this.err('trErr', si || ni);
+      if (!validNewLogin(login)) { $('#trLogin').classList.add('invalid'); return this.err('trErr', 'Логин тек ағылшын әріптерінен (a–z), сандардан және «_», «.», «-» таңбаларынан тұруы керек, 3–32 таңба, бос орынсыз.'); }
+      const pi = this.passIssue(p, p2);
+      if (pi) { $(pi.indexOf('сәйкес') >= 0 ? '#trPass2' : '#trPass').classList.add('invalid'); return this.err('trErr', pi); }
+      if (!(await teacherCodeOk(tcode))) { $('#trCode').classList.add('invalid'); return this.err('trErr', 'Мұғалім коды қате.'); }
       this.err('trErr', ''); this.busy(btn, true, 'Тіркелуде…');
       try {
-        const tid = await teacherIdOf(email);
-        if (await Store.get('teachers/' + tid)) { this.busy(btn, false); $('#trEmail').classList.add('invalid'); return this.err('trErr', 'Бұл пошта бұрын тіркелген. Кіру бетіне өтіңіз немесе құпиясөзді қалпына келтіріңіз.'); }
-        const salt = Crypto.salt(), rsalt = Crypto.salt(), code = Crypto.code();
-        const u = {email, surname:sur, name:nm, school, salt, iter:150000, hash:await Crypto.hash(p, salt), rsalt, rhash:await Crypto.hash(code, rsalt), created:Date.now()};
-        await Store.set('teachers/' + tid, u);
-        this.show('tcode', {tid, u, code, fresh:true});
-      } catch (e) { this.busy(btn, false); this.err('trErr', esc(storeErr(e))); }
+        const tid = await teacherIdOf(login);
+        if (await Store.get('teachers/' + tid)) { this.busy(btn, false); $('#trLogin').classList.add('invalid'); return this.err('trErr', 'Бұл логин бос емес. Басқа логин ойлап табыңыз.'); }
+        await this.createTeacher(tid, {email:login, sur, nm, school:'', p});
+      } catch (e) { this.busy(btn, false); this.err('trErr', esc(e && e.code ? storeErr(e) : (e && e.message) || 'белгісіз қате')); }
     });
   },
-  /* Қалпына келтіру кодын бір рет көрсету */
-  s_tcode(d) {
-    return `<h1 class="auth-h">${d.fresh ? 'Тіркелу аяқталды' : 'Құпиясөз жаңартылды'}</h1>
-      <p>Бұл — құпиясөзді қалпына келтіру коды. Ол <b>тек қазір бір рет</b> көрсетіледі. Оны жазып алыңыз немесе файл ретінде сақтаңыз: құпиясөзді ұмытсаңыз, поштаңыз бен осы кодты енгізіп, жаңа құпиясөз қоясыз.</p>
-      <div class="rcode" id="rcode" tabindex="0" aria-label="Қалпына келтіру коды">${esc(d.code.slice(0, 4))}-${esc(d.code.slice(4))}</div>
-      <div class="btn-row"><button class="btn sec" id="rcCopy">Көшіру</button><button class="btn sec" id="rcSave">Файл ретінде сақтау</button></div><div id="rcOut" aria-live="polite"></div>
-      <label class="opt"><input type="checkbox" id="rcOk"> Кодты сақтадым</label>
-      <button class="btn big" id="rcGo" disabled>Кабинетке өту</button>`;
+  async createTeacher(tid, d) {
+    const salt = Crypto.salt();
+    const u = {email:d.email, login:d.email, surname:d.sur, name:d.nm, school:d.school || '',
+      salt, iter:150000, hash:await Crypto.hash(d.p, salt), created:Date.now()};
+    if (await Store.get('teachers/' + tid)) throw {message:'Бұл логин бос емес.'};
+    await Store.set('teachers/' + tid, u);
+    toast('Тіркелу аяқталды. Қош келдіңіз!', 'ok');
+    await this.enterTeacher(tid, u);
   },
-  b_tcode(d) {
-    const txt = `ЭЛЕКТР ЗЕРТХАНАСЫ — мұғалімнің қалпына келтіру коды\nЛогин: ${d.u.email}\nКод: ${d.code.slice(0, 4)}-${d.code.slice(4)}\nКүні: ${new Date().toLocaleString('kk-KZ')}\n`;
-    $('#rcCopy').addEventListener('click', () => { try { navigator.clipboard.writeText(d.code).then(() => { $('#rcOut').innerHTML = msgHTML('ok', 'Көшірілді', ''); }, () => { const r = document.createRange(); r.selectNodeContents($('#rcode')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#rcOut').innerHTML = msgHTML('', 'Код белгіленді', 'Ctrl+C басып көшіріңіз.'); }); } catch (e) {} });
-    $('#rcSave').addEventListener('click', () => saveFile('qalpyna_keltiru_kody.txt', txt, 'text/plain;charset=utf-8'));
-    $('#rcOk').addEventListener('change', e => { $('#rcGo').disabled = !e.target.checked; });
-    $('#rcGo').addEventListener('click', async () => { const b = $('#rcGo'); this.busy(b, true, 'Жүктелуде…'); try { await this.enterTeacher(d.tid, d.u); } catch (e) { this.busy(b, false); $('#rcOut').innerHTML = msgHTML('err', '', esc(storeErr(e))); } });
+  /* Поштаға келген 6 таңбалы кодты енгізу */
+  s_tverify(d) {
+    return `<button class="linkbtn back" data-back="treg">← Поштаны өзгерту</button><h1 class="auth-h">Поштаңызды растаңыз</h1>
+      <p><b>${esc(d.pend.email)}</b> поштасына 6 таңбалы код жіберілді. Хат 1–2 минутта келеді. Келмесе, <b>«Спам»</b> қалтасын қараңыз.</p>
+      <form id="tvForm" novalidate>
+        <label class="f" for="tvCode">Поштадағы код</label>
+        <input id="tvCode" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
+        <div id="tvErr" aria-live="polite"></div>
+        <button class="btn big" type="submit" id="tvGo">Растау және тіркелу</button></form>
+      <div class="auth-links"><button class="linkbtn" id="tvAgain" disabled>Кодты қайта жіберу</button></div>`;
   },
-
-  /* --- 5. Құпиясөзді қалпына келтіру ---
-     Платформаның өз пошта сервері жоқ, сондықтан қалпына келтіру тіркелу кезінде берілген код арқылы жүреді.
-     Пошта сервері (мысалы, SMTP немесе транзакциялық пошта қызметі) қосылса, ОСЫ ЖЕРДЕ кодты енгізудің орнына
-     мұғалімнің поштасына бір реттік сілтеме/код жіберуге болады: sendResetEmail(email) → серверлік API шақыруы. */
+  b_tverify(d) {
+    $('[data-back]').addEventListener('click', () => this.show('treg', {email:d.pend.email, pend:d.pend}));
+    const inp = $('#tvCode'), again = $('#tvAgain'); let tries = 0;
+    inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); inp.classList.remove('invalid'); if (inp.value.length === 6) $('#tvForm').dispatchEvent(new Event('submit', {cancelable:true})); });
+    const tick = () => { const left = 60 - Math.floor((Date.now() - d.sentAt) / 1000); if (!document.body.contains(again)) return; if (left > 0) { again.disabled = true; again.textContent = `Кодты қайта жіберу (${left} с)`; setTimeout(tick, 1000); } else { again.disabled = false; again.textContent = 'Кодты қайта жіберу'; } };
+    tick();
+    again.addEventListener('click', async () => {
+      again.disabled = true; again.textContent = 'Жіберілуде…';
+      const r = await emailCodeApi({action:'send', email:d.pend.email, purpose:'register'});
+      if (r.ok) { d.token = r.token; d.sentAt = Date.now(); tries = 0; this.err('tvErr', ''); $('#tvErr').innerHTML = msgHTML('ok', 'Жаңа код жіберілді', ''); }
+      else { this.err('tvErr', esc(r.message || 'Код жіберілмеді. Сәлден соң қайталаңыз.')); d.sentAt = Date.now() - 30000; }
+      tick();
+    });
+    $('#tvForm').addEventListener('submit', async ev => {
+      ev.preventDefault(); const btn = $('#tvGo'); if (btn.disabled) return;
+      const code = inp.value.trim();
+      if (!/^\d{6}$/.test(code)) { inp.classList.add('invalid'); return this.err('tvErr', 'Поштаға келген 6 таңбалы кодты жазыңыз.'); }
+      if (tries >= 5) return this.err('tvErr', 'Тым көп қате әрекет. «Кодты қайта жіберу» батырмасын басыңыз.');
+      this.err('tvErr', ''); this.busy(btn, true, 'Тексерілуде…');
+      const r = await emailCodeApi({action:'verify', email:d.pend.email, code, token:d.token, purpose:'register'});
+      if (!r.ok) { tries++; this.busy(btn, false); inp.classList.add('invalid'); inp.select(); return this.err('tvErr', esc(r.message || 'Код қате.')); }
+      try { this.busy(btn, true, 'Тіркелуде…'); await this.createTeacher(d.tid, d.pend, Date.now()); }
+      catch (e) { this.busy(btn, false); this.err('tvErr', esc(e && e.code ? storeErr(e) : (e && e.message) || 'белгісіз қате')); }
+    });
+  },
+  async mailCheck() {
+    const em = $('#trEmail'), box = $('#trMail'), v = normEmail(em.value);
+    if (this._mc && this._mc.v === v) return this._mc.r;
+    if (!v) { em.classList.add('invalid'); box.innerHTML = '<p class="mail-st bad">Электрондық поштаны жазыңыз.</p>'; return {ok:false}; }
+    box.innerHTML = '<p class="mail-st wait">Пошта тексерілуде…</p>';
+    const r = await checkEmail(v);
+    if (normEmail(em.value) !== v) return r;
+    this._mc = {v, r}; em.classList.toggle('invalid', !r.ok); em.classList.toggle('valid', r.ok);
+    box.innerHTML = r.ok ? (r.verified ? '<p class="mail-st good">✓ Пошта бар: бұл доменге хат жетеді.</p>' : '<p class="mail-st wait">Пошта форматы дұрыс. Интернет болмағандықтан доменді тексеру мүмкін болмады.</p>')
+      : `<p class="mail-st bad">${r.msg}</p>${r.fix ? `<button type="button" class="linkbtn" id="mailFix">Иә, ${esc(r.fix)} деп түзету</button>` : ''}`;
+    const fx = $('#mailFix'); if (fx) fx.addEventListener('click', () => { em.value = r.fix; this._mc = null; this.mailCheck(); });
+    return r;
+  },
+  /* --- 5. Құпиясөзді қалпына келтіру: поштаға 6 таңбалы код жіберіледі --- */
   s_treset(d) {
     return `<button class="linkbtn back" data-back="tlogin">← Кіру бетіне</button><h1 class="auth-h">Құпиясөзді қалпына келтіру</h1>
-      <p class="small">Тіркелу кезінде берілген 8 таңбалы қалпына келтіру кодын енгізіңіз.</p>
       <form id="rsForm" novalidate>
-        <label class="f" for="rsEmail">Логин (электрондық пошта)</label><input id="rsEmail" type="email" inputmode="email" autocomplete="username" value="${esc(d.email || '')}" required>
-        <label class="f" for="rsCode">Қалпына келтіру коды</label><input id="rsCode" type="text" autocomplete="one-time-code" maxlength="9" placeholder="XXXX-XXXX" style="text-transform:uppercase;letter-spacing:2px" required>
-        <label class="f" for="rsPass">Жаңа құпиясөз</label><div class="pass-row"><input id="rsPass" type="password" autocomplete="new-password" required><button type="button" class="btn sec small" data-eye="rsPass" aria-label="Құпиясөзді көрсету">Көрсету</button></div>
-        <label class="f" for="rsPass2">Жаңа құпиясөзді қайталау</label><input id="rsPass2" type="password" autocomplete="new-password" required>
+        ${d.step !== 2 ? `<p class="small">Тіркелген поштаңызды жазыңыз — оған 6 таңбалы код жібереміз.</p>
+        <label class="f" for="rsEmail">Электрондық пошта</label><input id="rsEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" value="${esc(d.email || '')}" placeholder="name@gmail.com" required>
         <div id="rsErr" aria-live="polite"></div>
-        <button class="btn big" type="submit" id="rsGo">Құпиясөзді жаңарту</button></form>`;
+        <button class="btn big" type="submit" id="rsGo">Код жіберу</button>`
+        : `<p><b>${esc(d.email)}</b> поштасына 6 таңбалы код жіберілді. Келмесе, <b>«Спам»</b> қалтасын қараңыз.</p>
+        <label class="f" for="rsCode">Поштадағы код</label><input id="rsCode" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
+        <label class="f" for="rsPass">Жаңа құпиясөз</label><div class="pass-row"><input id="rsPass" type="password" autocomplete="new-password" required><button type="button" class="btn sec small" data-eye="rsPass" aria-label="Құпиясөзді көрсету">Көрсету</button></div>
+        <label class="f" for="rsPass2">Жаңа құпиясөзді қайта жазыңыз</label><div class="pass-row"><input id="rsPass2" type="password" autocomplete="new-password" required><button type="button" class="btn sec small" data-eye="rsPass2" aria-label="Құпиясөзді көрсету">Көрсету</button></div>
+        <p class="small muted">Кемінде 8 таңба, әріп пен сан болуы керек.</p>
+        <div id="rsErr" aria-live="polite"></div>
+        <button class="btn big" type="submit" id="rsGo">Құпиясөзді жаңарту</button>
+        <div class="auth-links"><button type="button" class="linkbtn" id="rsAgain" disabled>Кодты қайта жіберу</button><button type="button" class="linkbtn" id="rsOther">Басқа пошта</button></div>`}
+      </form>`;
   },
-  b_treset() {
-    $('[data-back]').addEventListener('click', () => this.show('tlogin', {email:$('#rsEmail').value}));
+  b_treset(d) {
+    $('[data-back]').addEventListener('click', () => this.show('tlogin', {email:d.email || ($('#rsEmail') && $('#rsEmail').value) || ''}));
     this.eyes();
+    $$('#rsForm input').forEach(i => i.addEventListener('input', () => i.classList.remove('invalid')));
+    const send = async (email, btn) => {
+      const tid = await teacherIdOf(email), u = await Store.get('teachers/' + tid);
+      if (!u) return {ok:false, message:'Бұл поштамен тіркелген мұғалім табылмады.'};
+      const r = await emailCodeApi({action:'send', email, purpose:'reset'});
+      if (r.missing) return {ok:false, message:'Поштаға код жіберу қызметі әлі қосылмаған. Платформа әкімшісіне хабарласыңыз.'};
+      return r.ok ? {ok:true, token:r.token, tid} : {ok:false, message:r.message || 'Код жіберілмеді.'};
+    };
+    if (d.step !== 2) {
+      $('#rsForm').addEventListener('submit', async ev => {
+        ev.preventDefault(); const email = normEmail($('#rsEmail').value), btn = $('#rsGo');
+        if (!validEmail(email)) { $('#rsEmail').classList.add('invalid'); return this.err('rsErr', 'Электрондық поштаны дұрыс жазыңыз.'); }
+        this.err('rsErr', ''); this.busy(btn, true, 'Код жіберілуде…');
+        try { const r = await send(email, btn); if (!r.ok) { this.busy(btn, false); return this.err('rsErr', esc(r.message)); }
+          this.show('treset', {step:2, email, token:r.token, tid:r.tid, sentAt:Date.now()});
+        } catch (e) { this.busy(btn, false); this.err('rsErr', esc(storeErr(e))); }
+      });
+      return;
+    }
+    const again = $('#rsAgain'), inp = $('#rsCode'); let tries = 0;
+    inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); });
+    const tick = () => { if (!document.body.contains(again)) return; const left = 60 - Math.floor((Date.now() - d.sentAt) / 1000);
+      if (left > 0) { again.disabled = true; again.textContent = `Кодты қайта жіберу (${left} с)`; setTimeout(tick, 1000); } else { again.disabled = false; again.textContent = 'Кодты қайта жіберу'; } };
+    tick();
+    again.addEventListener('click', async () => { again.disabled = true; again.textContent = 'Жіберілуде…';
+      try { const r = await send(d.email); if (r.ok) { d.token = r.token; tries = 0; $('#rsErr').innerHTML = msgHTML('ok', 'Жаңа код жіберілді', ''); } else this.err('rsErr', esc(r.message)); } catch (e) {}
+      d.sentAt = Date.now(); tick(); });
+    $('#rsOther').addEventListener('click', () => this.show('treset', {email:d.email}));
     $('#rsForm').addEventListener('submit', async ev => {
-      ev.preventDefault();
-      const email = normEmail($('#rsEmail').value), code = $('#rsCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), p = $('#rsPass').value, p2 = $('#rsPass2').value, btn = $('#rsGo');
-      if (!validEmail(email)) return this.err('rsErr', 'Электрондық поштаны дұрыс жазыңыз.');
-      if (code.length !== 8) return this.err('rsErr', 'Қалпына келтіру коды 8 таңбадан тұрады (мысалы, AB3D-7KLM).');
-      const pi = this.passIssue(p, p2); if (pi) return this.err('rsErr', pi);
+      ev.preventDefault(); const code = inp.value.trim(), p = $('#rsPass').value, p2 = $('#rsPass2').value, btn = $('#rsGo');
+      if (!/^\d{6}$/.test(code)) { inp.classList.add('invalid'); return this.err('rsErr', 'Поштаға келген 6 таңбалы кодты жазыңыз.'); }
+      const pi = this.passIssue(p, p2); if (pi) { $(pi.indexOf('сәйкес') >= 0 ? '#rsPass2' : '#rsPass').classList.add('invalid'); return this.err('rsErr', pi); }
+      if (tries >= 5) return this.err('rsErr', 'Тым көп қате әрекет. «Кодты қайта жіберу» батырмасын басыңыз.');
       this.err('rsErr', ''); this.busy(btn, true, 'Тексерілуде…');
       try {
-        const tid = await teacherIdOf(email), u = await Store.get('teachers/' + tid);
-        if (!u || !u.rsalt || (await Crypto.hash(code, u.rsalt)) !== u.rhash) { this.busy(btn, false); return this.err('rsErr', 'Пошта немесе қалпына келтіру коды сәйкес емес.'); }
-        const salt = Crypto.salt(), rsalt = Crypto.salt(), ncode = Crypto.code();
-        const upd = {salt, iter:150000, hash:await Crypto.hash(p, salt), rsalt, rhash:await Crypto.hash(ncode, rsalt), passChanged:Date.now()};
-        await Store.update('teachers/' + tid, upd);
-        this.show('tcode', {tid, u:Object.assign(u, upd), code:ncode, fresh:false});
+        const r = await emailCodeApi({action:'verify', email:d.email, code, token:d.token, purpose:'reset'});
+        if (!r.ok) { tries++; this.busy(btn, false); inp.classList.add('invalid'); return this.err('rsErr', esc(r.missing ? 'Пошта қызметі қолжетімсіз.' : (r.message || 'Код қате.'))); }
+        const salt = Crypto.salt(), upd = {salt, iter:150000, hash:await Crypto.hash(p, salt), passChanged:Date.now(), emailVerified:Date.now()};
+        await Store.update('teachers/' + d.tid, upd);
+        this.show('tlogin', {email:d.email, msg:'Құпиясөз жаңартылды. Жаңа құпиясөзбен кіріңіз.'});
       } catch (e) { this.busy(btn, false); this.err('rsErr', esc(storeErr(e))); }
     });
   },
